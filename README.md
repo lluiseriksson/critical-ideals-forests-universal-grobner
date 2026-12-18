@@ -11,8 +11,8 @@ Let $\mathcal{U}_j^*(F) = \min_\subseteq \{U \subseteq V : |U| + \nu_2(F \setmin
 
 1. **Exact generation & corank:** $I_j(F, X) = \langle \mathcal{B}_j(F) \rangle_{R[X]}$, and $I_j(F, X) = R[X] \iff j \le \nu_2(F)$.
 2. **Universal strong reduced Grobner basis:** For every monomial order $\prec$, $\mathcal{B}_j(F)$ is a strong monic reduced Grobner basis of $I_j(F, X)$ over $R[X]$ (the unique reduced Grobner basis when $R$ is a field).
-3. **Order- and ring-independent squarefree initial ideal:** $\operatorname{in}_\prec(I_j(F, X)) = \operatorname{in}_w(I_j(F, X)) = I_{\Delta_j(F)}$ for every monomial order $\prec$ and every strictly positive weight vector $w \in \mathbb{R}_{>0}^V$, where $\Delta_j(F) = \{S \subseteq V : \nu_2(F^{\ell(S)}) \le j - 1\}$.
-4. **Radicality, affine Hilbert function, Krull dimension, and degree:** Over every field $\mathbb{F}$, $I_j(F, X)$ is radical, $H^{\mathrm{aff}}_{\mathbb{F}[X]/I_j(F,X)}(d) = \sum_{S \in \Delta_j(F)} \binom{d}{|S|}$ identically for all $d \ge 0$, and for $\nu_2(F) < j \le n$, $\dim(\mathbb{F}[X]/I_j(F,X)) = \delta = \max\{|S| : \nu_2(F^{\ell(S)}) \le j - 1\}$ with affine degree $f_{\delta - 1}(\Delta_j(F))$.
+3. **Order- and ring-independent squarefree initial ideal:** $\operatorname{in}_\prec(I_j(F, X)) = \operatorname{in}_w(I_j(F, X)) = I_{\Delta_j(F)}$ for every monomial order $\prec$ and every strictly positive weight vector $w \in \mathbb{R}_{>0}^V$ (maximum-weight convention), where $\Delta_j(F) = \{S \subseteq V : \nu_2(F^{\ell(S)}) \le j - 1\}$.
+4. **Radicality, affine Hilbert function, Krull dimension, and affine degree:** Over every field $\mathbb{F}$, $I_j(F, X)$ is radical, $H^{\mathrm{aff}}_{\mathbb{F}[X]/I_j(F,X)}(d) = \sum_{S \in \Delta_j(F)} \binom{d}{|S|}$ identically for all $d \ge 0$, and for $\nu_2(F) < j \le n$, $\dim(\mathbb{F}[X]/I_j(F,X)) = \delta = \max\{|S| : \nu_2(F^{\ell(S)}) \le j - 1\}$ with Hilbert-polynomial multiplicity (affine degree) $f_{\delta - 1}(\Delta_j(F))$.
 5. **Sharpness:** Fails on cycles $C_3$ ($j = 2$) and $C_4$ ($j = 3$).
 
 ## Reproducibility
@@ -23,5 +23,5 @@ python verify/verify_zero_float.py
 python verify/hp_check.py
 pytest -W error -q tests/test_suite.py
 python scripts/check_tex_parity.py
-cd lean && lake build && lake env lean AuditAxioms.lean
+cd lean && lake build && lake env lean AuditAxioms.lean > axioms.out && cd .. && python scripts/check_lean_audit.py
 ```
