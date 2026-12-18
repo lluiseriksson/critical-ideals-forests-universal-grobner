@@ -17,6 +17,7 @@ jobs:
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
+        with:
           python-version: "3.12"
 
       - name: Install Python dependencies
@@ -37,26 +38,13 @@ jobs:
       - name: Install elan and Lean 4.36.0
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Build Lean 4.36.0 pure-Init proofs and audit axioms
-        working-directory: lean
         run: |
+          cd lean
           lake build
           lake env lean AuditAxioms.lean > axioms.out
           cat axioms.out
-          python3 - << 'PY'
-          import pathlib, sys
-          for path in pathlib.Path("CriticalIdealsForests").glob("*.lean"):
-              txt = path.read_text(encoding="utf-8")
-              for bad in ("sorry", "admit", "native_decide"):
-                  if bad in txt:
-                      print(f"FORBIDDEN TOKEN {bad} in {path}")
-                      sys.exit(1)
-          ax = pathlib.Path("axioms.out").read_text(encoding="utf-8")
-          for bad in ("sorryAx", "Classical.choice", "Lean.ofReduceBool", "Lean.trustCompiler"):
-              if bad in ax:
-                  print(f"FORBIDDEN AXIOM {bad} in AuditAxioms output")
-                  sys.exit(1)
-          print("LEAN_AXIOM_AUDIT_CLEAN")
-          PY
+          cd ..
+          python scripts/check_lean_audit.py
