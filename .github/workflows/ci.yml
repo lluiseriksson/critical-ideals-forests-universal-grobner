@@ -1,0 +1,62 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS
+        run: sha256sum --check SHA256SUMS
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install sympy networkx mpmath pytest matplotlib
+
+      - name: Run AST-(0,0,0) zero-float verification
+        run: python verify/verify_zero_float.py
+
+      - name: Run 50-digit mpmath verification
+        run: python verify/hp_check.py
+
+      - name: Run pytest adversarial suite
+        run: pytest -W error -q tests/test_suite.py
+
+      - name: Run TeX-to-JSON parity check
+        run: python scripts/check_tex_parity.py
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4.36.0 pure-Init proofs and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > axioms.out
+          cat axioms.out
+          python3 - << 'PY'
+          import pathlib, sys
+          for path in pathlib.Path("CriticalIdealsForests").glob("*.lean"):
+              txt = path.read_text(encoding="utf-8")
+              for bad in ("sorry", "admit", "native_decide"):
+                  if bad in txt:
+                      print(f"FORBIDDEN TOKEN {bad} in {path}")
+                      sys.exit(1)
+          ax = pathlib.Path("axioms.out").read_text(encoding="utf-8")
+          for bad in ("sorryAx", "Classical.choice", "Lean.ofReduceBool", "Lean.trustCompiler"):
+              if bad in ax:
+                  print(f"FORBIDDEN AXIOM {bad} in AuditAxioms output")
+                  sys.exit(1)
+          print("LEAN_AXIOM_AUDIT_CLEAN")
+          PY

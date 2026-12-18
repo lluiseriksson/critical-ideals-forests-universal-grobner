@@ -1,0 +1,369 @@
+{
+  "ast_audit": [
+    0,
+    0,
+    0
+  ],
+  "scope_1a": {
+    "trees": 94,
+    "ts_pairs": 31884
+  },
+  "scope_1b": {
+    "trees": 24,
+    "ts_pairs": 1932,
+    "t_val": 20
+  },
+  "scope_2": {
+    "tj_pairs": 141,
+    "minors_reduced_Z": 17628,
+    "char_checks": 220
+  },
+  "scope_3": {
+    "trees_n2_to_10": 200,
+    "tree_tj_pairs": 474,
+    "forest_tj_pairs": 9,
+    "total_s_pairs_Z": 282824
+  },
+  "scope_4": {
+    "hilbert_checks": 330
+  },
+  "table1": [
+    {
+      "graph": "K_{1,3}",
+      "n": 4,
+      "nu2": 2,
+      "j": 3,
+      "num_generators": 3,
+      "krull_dim": 1,
+      "degree": 1,
+      "H_0_to_4": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "graph": "K_{1,3}",
+      "n": 4,
+      "nu2": 2,
+      "j": 4,
+      "num_generators": 1,
+      "krull_dim": 3,
+      "degree": 4,
+      "H_0_to_4": [
+        1,
+        5,
+        15,
+        35,
+        69
+      ]
+    },
+    {
+      "graph": "K_{1,4}",
+      "n": 5,
+      "nu2": 2,
+      "j": 3,
+      "num_generators": 4,
+      "krull_dim": 1,
+      "degree": 1,
+      "H_0_to_4": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "graph": "K_{1,4}",
+      "n": 5,
+      "nu2": 2,
+      "j": 4,
+      "num_generators": 6,
+      "krull_dim": 2,
+      "degree": 4,
+      "H_0_to_4": [
+        1,
+        6,
+        15,
+        28,
+        45
+      ]
+    },
+    {
+      "graph": "K_{1,4}",
+      "n": 5,
+      "nu2": 2,
+      "j": 5,
+      "num_generators": 1,
+      "krull_dim": 4,
+      "degree": 5,
+      "H_0_to_4": [
+        1,
+        6,
+        21,
+        56,
+        126
+      ]
+    },
+    {
+      "graph": "P_5",
+      "n": 5,
+      "nu2": 4,
+      "j": 5,
+      "num_generators": 1,
+      "krull_dim": 4,
+      "degree": 5,
+      "H_0_to_4": [
+        1,
+        6,
+        21,
+        56,
+        126
+      ]
+    },
+    {
+      "graph": "S_{2,2}",
+      "n": 6,
+      "nu2": 4,
+      "j": 5,
+      "num_generators": 6,
+      "krull_dim": 3,
+      "degree": 6,
+      "H_0_to_4": [
+        1,
+        7,
+        24,
+        58,
+        115
+      ]
+    },
+    {
+      "graph": "S_{2,2}",
+      "n": 6,
+      "nu2": 4,
+      "j": 6,
+      "num_generators": 1,
+      "krull_dim": 5,
+      "degree": 6,
+      "H_0_to_4": [
+        1,
+        7,
+        28,
+        84,
+        210
+      ]
+    },
+    {
+      "graph": "J(2,2,1)",
+      "n": 6,
+      "nu2": 4,
+      "j": 5,
+      "num_generators": 3,
+      "krull_dim": 3,
+      "degree": 4,
+      "H_0_to_4": [
+        1,
+        6,
+        19,
+        44,
+        85
+      ]
+    },
+    {
+      "graph": "J(2,2,1)",
+      "n": 6,
+      "nu2": 4,
+      "j": 6,
+      "num_generators": 1,
+      "krull_dim": 5,
+      "degree": 6,
+      "H_0_to_4": [
+        1,
+        7,
+        28,
+        84,
+        210
+      ]
+    },
+    {
+      "graph": "T_7",
+      "n": 7,
+      "nu2": 5,
+      "j": 6,
+      "num_generators": 6,
+      "krull_dim": 4,
+      "degree": 10,
+      "H_0_to_4": [
+        1,
+        8,
+        34,
+        102,
+        245
+      ]
+    },
+    {
+      "graph": "T_7",
+      "n": 7,
+      "nu2": 5,
+      "j": 7,
+      "num_generators": 1,
+      "krull_dim": 6,
+      "degree": 7,
+      "H_0_to_4": [
+        1,
+        8,
+        36,
+        120,
+        330
+      ]
+    },
+    {
+      "graph": "K_{1,3} \\sqcup K_{1,3}",
+      "n": 8,
+      "nu2": 4,
+      "j": 5,
+      "num_generators": 6,
+      "krull_dim": 2,
+      "degree": 1,
+      "H_0_to_4": [
+        1,
+        3,
+        6,
+        10,
+        15
+      ]
+    },
+    {
+      "graph": "K_{1,3} \\sqcup K_{1,3}",
+      "n": 8,
+      "nu2": 4,
+      "j": 6,
+      "num_generators": 11,
+      "krull_dim": 4,
+      "degree": 8,
+      "H_0_to_4": [
+        1,
+        9,
+        36,
+        102,
+        235
+      ]
+    },
+    {
+      "graph": "K_{1,3} \\sqcup K_{1,3}",
+      "n": 8,
+      "nu2": 4,
+      "j": 7,
+      "num_generators": 6,
+      "krull_dim": 6,
+      "degree": 16,
+      "H_0_to_4": [
+        1,
+        9,
+        45,
+        165,
+        495
+      ]
+    },
+    {
+      "graph": "\\mathcal{C} (CV Ex. 3.1)",
+      "n": 9,
+      "nu2": 4,
+      "j": 5,
+      "num_generators": 7,
+      "krull_dim": 2,
+      "degree": 1,
+      "H_0_to_4": [
+        1,
+        3,
+        6,
+        10,
+        15
+      ]
+    },
+    {
+      "graph": "\\mathcal{C} (CV Ex. 3.1)",
+      "n": 9,
+      "nu2": 4,
+      "j": 6,
+      "num_generators": 21,
+      "krull_dim": 3,
+      "degree": 7,
+      "H_0_to_4": [
+        1,
+        10,
+        34,
+        80,
+        155
+      ]
+    },
+    {
+      "graph": "\\mathcal{C} (CV Ex. 3.1)",
+      "n": 9,
+      "nu2": 4,
+      "j": 7,
+      "num_generators": 29,
+      "krull_dim": 5,
+      "degree": 10,
+      "H_0_to_4": [
+        1,
+        10,
+        55,
+        193,
+        520
+      ]
+    },
+    {
+      "graph": "\\mathcal{C} (CV Ex. 3.1)",
+      "n": 9,
+      "nu2": 4,
+      "j": 8,
+      "num_generators": 15,
+      "krull_dim": 6,
+      "degree": 32,
+      "H_0_to_4": [
+        1,
+        10,
+        55,
+        220,
+        706
+      ]
+    },
+    {
+      "graph": "\\mathcal{C} (CV Ex. 3.1)",
+      "n": 9,
+      "nu2": 4,
+      "j": 9,
+      "num_generators": 1,
+      "krull_dim": 8,
+      "degree": 9,
+      "H_0_to_4": [
+        1,
+        10,
+        55,
+        220,
+        715
+      ]
+    }
+  ],
+  "scope_5": {
+    "C3_j2_gb": [
+      "x0 + 1",
+      "x1 + 1",
+      "x2 + 1"
+    ],
+    "C4_j3_in_fwd": [
+      "x0",
+      "x1",
+      "x2*x3"
+    ],
+    "C4_j3_in_rev": [
+      "x0*x1",
+      "x2",
+      "x3"
+    ]
+  }
+}

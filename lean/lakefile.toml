@@ -1,0 +1,7 @@
+name = "CriticalIdealsForests"
+version = "0.1.0"
+defaultTargets = ["CriticalIdealsForests"]
+
+[[lean_lib]]
+name = "CriticalIdealsForests"
+moreLeanArgs = ["-DwarningAsError=true"]
