@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Verify Lean 4.36.0 pure-Init sources and AuditAxioms.lean output contain no forbidden tokens or axioms."""
+"""Verify Lean 4.36.0 pure-Init sources (code outside comments) and AuditAxioms.lean output contain no forbidden tokens or axioms."""
 import pathlib
+import re
 import sys
 
 lean_dir = pathlib.Path(__file__).resolve().parent.parent / "lean"
 for path in sorted((lean_dir / "CriticalIdealsForests").glob("*.lean")):
     txt = path.read_text(encoding="utf-8")
+    # Strip block comments /- ... -/ and line comments -- ...
+    code = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+    code = re.sub(r"--[^\n]*", "", code)
     for bad in ("sorry", "admit", "native_decide"):
-        if bad in txt:
+        if re.search(rf"\b{bad}\b", code):
             print(f"FORBIDDEN TOKEN {bad} in {path}")
             sys.exit(1)
 

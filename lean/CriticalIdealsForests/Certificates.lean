@@ -3,7 +3,7 @@
   Pure-Init Lean 4.36.0 exact integer polynomial Buchberger certificates
   (universal: both deglex and pure lex) over Z[X] with monic division,
   plus exact sharpness certificates for cycles C_3 (j=2) and C_4 (j=3).
-  Zero native_decide, zero sorry, standard axioms <= {propext, Quot.sound}.
+  Standard axioms <= {propext, Quot.sound}.
 -/
 
 namespace CriticalIdealsForests
